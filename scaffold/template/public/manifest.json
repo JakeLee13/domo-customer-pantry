@@ -1,0 +1,56 @@
+{
+  "name": "{{project_name}}",
+  "version": "0.1.0",
+{%- if domo_app_id %}
+  "id": "{{domo_app_id}}",
+{%- endif %}
+  "size": { "width": 4, "height": 4 },
+  "fullpage": true,
+  "fileName": "manifest.json",
+  "datasetsMapping": [],
+  "collectionsMapping": [],
+  "packageMapping": [
+    {
+      "alias": "apiProxy",
+      "parameters": [
+        { "alias": "method", "type": "text", "nullable": false, "isList": false, "children": null },
+        { "alias": "path", "type": "text", "nullable": false, "isList": false, "children": null },
+        { "alias": "body", "type": "text", "nullable": true, "isList": false, "children": null },
+        { "alias": "headers", "type": "text", "nullable": true, "isList": false, "children": null },
+        { "alias": "contentType", "type": "text", "nullable": true, "isList": false, "children": null }
+      ],
+      "output": { "alias": "result", "type": "text", "children": null }
+    }
+  ],
+  "manifest": {
+    "ignore": [
+      ".env",
+      ".env.*",
+      ".environment/**/*",
+      ".git",
+      ".git/**",
+      "node_modules/**/*",
+      "src/**/*",
+      "scripts/**/*",
+      "agent-docs/**/*",
+      "context/**/*",
+      "notebooks/**/*",
+      "code-engine/**/*",
+      ".github/**/*",
+      ".vscode/**/*",
+      "*.md",
+      "tsconfig.json",
+      "package.json",
+      "pnpm-lock.yaml",
+      "vite.config.ts",
+      "vitest.config.ts",
+      "tailwind.config.js",
+      "postcss.config.js",
+      "eslint.config.mjs",
+      ".prettierrc.json",
+      ".prettierignore",
+      "lefthook.yml",
+      "index.html"
+    ]
+  }
+}

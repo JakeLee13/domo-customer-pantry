@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "domo-basic": {
+      "type": "http",
+      "url": "https://${DOMO_INSTANCE}.domo.com/api/ai/v1/assistant/mcp/toolkits/DOMO_BASIC_MCP",
+      "headers": {
+        "X-DOMO-Developer-Token": "${DOMO_TOKEN}"
+      }
+    },
+    "domo-magic-etl": {
+      "type": "http",
+      "url": "https://${DOMO_INSTANCE}.domo.com/api/ai/v1/assistant/mcp/toolkits/MAGIC_ETL_TOOLKIT",
+      "headers": {
+        "X-DOMO-Developer-Token": "${DOMO_TOKEN}"
+      }
+    },
+    "domo-code-engine": {
+      "type": "http",
+      "url": "https://${DOMO_INSTANCE}.domo.com/api/ai/v1/assistant/mcp/toolkits/CODE_ENGINE_TOOLKIT",
+      "headers": {
+        "X-DOMO-Developer-Token": "${DOMO_TOKEN}"
+      }
+    },
+    "domo-app-layout": {
+      "type": "http",
+      "url": "https://${DOMO_INSTANCE}.domo.com/api/ai/v1/assistant/mcp/toolkits/APP_LAYOUT_TOOLKIT",
+      "headers": {
+        "X-DOMO-Developer-Token": "${DOMO_TOKEN}"
+      }
+    },
+    "domo-app-studio-content": {
+      "type": "http",
+      "url": "https://${DOMO_INSTANCE}.domo.com/api/ai/v1/assistant/mcp/toolkits/APP_STUDIO_CONTENT_TOOLKIT",
+      "headers": {
+        "X-DOMO-Developer-Token": "${DOMO_TOKEN}"
+      }
+    }
+  }
+}

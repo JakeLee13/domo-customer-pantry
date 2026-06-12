@@ -1,0 +1,16 @@
+pre-commit:
+  parallel: true
+  commands:
+    prettier:
+      glob: '*.{ts,tsx,js,mjs,json,css,md,html}'
+      run: pnpm prettier --write {staged_files} && git add {staged_files}
+    eslint:
+      glob: '*.{ts,tsx}'
+      run: pnpm eslint --fix {staged_files} && git add {staged_files}
+
+pre-push:
+  commands:
+    typecheck:
+      run: pnpm typecheck
+    test-related:
+      run: pnpm vitest run --changed origin/main

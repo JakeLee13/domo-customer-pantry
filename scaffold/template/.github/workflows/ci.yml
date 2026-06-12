@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Enable pnpm via corepack
+        run: |
+          corepack enable
+          corepack prepare pnpm@10 --activate
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm validate:manifest
+
+{% raw %}  deploy:
+    runs-on: ubuntu-latest
+    needs: gates
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Enable pnpm via corepack
+        run: |
+          corepack enable
+          corepack prepare pnpm@10 --activate
+
+      - name: Deploy to Domo
+        uses: DomoApps/domoapps-publish-action@v3.0.0
+        with:
+          domo-token: ${{ secrets.DOMO_ACCESS_TOKEN }}
+          domo-instance: ${{ secrets.DOMO_INSTANCE }}
+          build-command: pnpm install --frozen-lockfile && pnpm build
+          publish-dir: ./dist
+{% endraw %}

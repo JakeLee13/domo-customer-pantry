@@ -1,0 +1,35 @@
+# Copier scaffold: app
+#
+# The single FDE Domo Custom App scaffold. Vite + React 18 + Tailwind + TS strict.
+#
+# Run via cookbook 03 (real engagements) or cookbook 00 (the _starter-demo) — or directly:
+#   copier copy gh:domo-domosapiens/pantry --subdirectory scaffold/app DEST
+
+_min_copier_version: "9.0.0"
+_subdirectory: "template"
+_templates_suffix: ""
+
+project_name:
+  type: str
+  help: Human-readable name (e.g. "Acme Sales Dashboard")
+  validator: "{% if not project_name %}required{% endif %}"
+
+project_slug:
+  type: str
+  help: Directory + package name (kebab-case, e.g. "acme-sales-dashboard")
+  default: "{{ project_name | lower | replace(' ', '-') | replace('_', '-') }}"
+
+description:
+  type: str
+  help: One-line description (used in package.json + README)
+  default: "Domo custom app for {{ project_name }}"
+
+domo_app_id:
+  type: str
+  help: Domo app UUID (leave empty if creating a new design — first publish assigns one)
+  default: ""
+
+customer:
+  type: str
+  help: Customer slug (used in CLAUDE.md context, e.g. "acme")
+  default: ""
